@@ -19,6 +19,35 @@ The custom CNN beats the MLP by 12 points with fewer parameters. The gain comes 
 from conv layers detecting spatial structure (disk geometry, asymmetry) that a flattened
 pixel input cannot capture.
 
+![ResNet-18 confusion matrix](results/resnet_confusion.png)
+
+---
+
+## Experiment tracking
+
+Training runs are tracked with MLflow (experiment `galaxy-morphology`, run `resnet18-two-stage`).
+Each run records hyperparameters, per-epoch train and validation loss and accuracy for both
+fine-tuning stages, the final test accuracy, and the trained model (`resnet18_finetuned`).
+
+Stage 1 (head warm-up) logs steps 0 to 4 and stage 2 (fine-tuning) continues from step 5 to 30,
+so the two stages sit on one continuous epoch axis.
+
+![MLflow metrics](results/mlflow/mlflow_metrics.png)
+
+![MLflow parameters](results/mlflow/mlflow_params.png)
+
+![MLflow runs table](results/mlflow/mlflow_runs_table.png)
+
+The `mlruns/` folder and `mlflow.db` are not committed. Running the training notebook creates
+them locally. To browse the runs:
+
+```bash
+cd notebooks
+mlflow ui --backend-store-uri sqlite:///mlflow.db --port 8080
+```
+
+Then open `http://127.0.0.1:8080` and select the `galaxy-morphology` experiment.
+
 ---
 
 ## Grad-CAM
@@ -60,16 +89,17 @@ Three-layer network (4096 -> 256 -> 128 -> 3) built from scratch: forward pass, 
 loss, backpropagation, and mini-batch SGD. No PyTorch, no sklearn neural nets.
 Images are flattened 64x64 grayscale arrays.
 
-**Phase 2 - Custom CNN** (`notebooks/cnn_training.ipynb`)
+**Phase 2 - Custom CNN** (`notebooks/pytorch_cnn.ipynb`)
 
 Four conv blocks (Conv -> BatchNorm -> ReLU -> MaxPool) with GlobalAveragePooling and a
 two-layer FC head. Trained from scratch on 128x128 RGB images with random flips and
 rotation augmentation.
 
-**Phase 3 - ResNet-18 fine-tuning** (`notebooks/cnn_training.ipynb`)
+**Phase 3 - ResNet-18 fine-tuning** (`notebooks/pytorch_cnn.ipynb`)
 
 Two-stage fine-tuning: freeze backbone, warm up the new head for 5 epochs, then unfreeze
-layer3 and layer4 and train at 3e-4 for 25 epochs. ImageNet normalisation.
+layer3 and layer4 and train at 3e-4 for 25 epochs. ImageNet normalisation. Both stages are
+logged to MLflow.
 
 **Phase 4 - Grad-CAM** (`notebooks/gradcam.ipynb`)
 
@@ -81,26 +111,31 @@ for correct predictions, misclassified examples, and the 6 most confident spiral
 ## Project structure
 
 ```
-galaxy-classifier/
+Galaxy Classifier/
 ├── notebooks/
 │   ├── eda.ipynb
 │   ├── numpy_mlp.ipynb
-│   ├── cnn_training.ipynb
+│   ├── pytorch_cnn.ipynb
 │   └── gradcam.ipynb
+├── checkpoints/
 ├── results/
+│   └── mlflow/
+├── data/
 ├── app.py
 ├── requirements.txt
 └── README.md
 ```
+
+`data/`, `mlruns/` and `mlflow.db` are local only and not committed.
 
 ---
 
 ## Run locally
 
 ```bash
-git clone https://github.com/Ashok1103/galaxy-classifier
-cd galaxy-classifier
-pip install torch torchvision gradio pillow matplotlib scikit-learn h5py seaborn
+git clone https://github.com/Ashok1103/Machine-Learning-Portfolio
+cd "Machine-Learning-Portfolio/Galaxy Classifier"
+pip install torch torchvision gradio pillow matplotlib scikit-learn h5py seaborn mlflow
 ```
 
 Download [Galaxy10_DECals.h5](https://zenodo.org/records/10845026/files/Galaxy10_DECals.h5)
@@ -129,7 +164,7 @@ in those cases.
 
 ## Stack
 
-Python, PyTorch, torchvision, NumPy, scikit-learn, Gradio, Hugging Face Spaces, Matplotlib
+Python, PyTorch, torchvision, NumPy, scikit-learn, MLflow, Gradio, Hugging Face Spaces, Matplotlib
 
 ---
 

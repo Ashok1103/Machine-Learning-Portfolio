@@ -122,6 +122,8 @@ Galaxy Classifier/
 │   └── mlflow/
 ├── data/
 ├── app.py
+├── Dockerfile
+├── .dockerignore
 ├── requirements.txt
 └── README.md
 ```
@@ -149,6 +151,21 @@ python app.py
 
 ---
 
+## Run with Docker
+
+Pull and run the inference app without cloning the repo or installing anything:
+
+```bash
+docker pull ashok2616/galaxy-classifier:v1
+docker run -p 7860:7860 ashok2616/galaxy-classifier:v1
+```
+
+Then open http://localhost:7860 in your browser.
+
+The image ships with the trained ResNet-18 weights and all dependencies. No GPU required.
+
+---
+
 ## Background
 
 The three-class grouping reflects real morphological distinctions in extragalactic astronomy.
@@ -164,7 +181,7 @@ in those cases.
 
 ## Stack
 
-Python, PyTorch, torchvision, NumPy, scikit-learn, MLflow, Gradio, Hugging Face Spaces, Matplotlib
+Python, PyTorch, torchvision, NumPy, scikit-learn, MLflow, Gradio, Hugging Face Spaces, Matplotlib, Docker
 
 ---
 

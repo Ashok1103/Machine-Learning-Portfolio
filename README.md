@@ -46,7 +46,22 @@ Trained a galaxy morphology classifier on 17,736 images from the DECam Legacy Su
 **[View Project](https://github.com/Ashok1103/Machine-Learning-Portfolio/blob/main/Galaxy%20Classifier)** | **[Live Demo](https://ashok1103-galaxy-morphology-classifier.hf.space)**
  
 ---
- 
+
+### 3. LLM RAG Lensing Research
+`LLM · RAG · Anthropic API · Embeddings · Gradio`
+
+Built a retrieval-augmented generation pipeline from scratch to answer questions about my weak gravitational lensing research paper. No LangChain, no LlamaIndex -- every component implemented directly so I can explain every design decision.
+
+- Implemented a LaTeX-aware chunker that strips markup and splits the document into overlapping word chunks
+- Embedded all chunks at startup using a local sentence-transformers model (all-MiniLM-L6-v2), stored as a numpy array
+- Built hybrid retrieval combining cosine similarity search with keyword overlap scoring to handle equation-heavy scientific text
+- Wired retrieval to Claude (claude-sonnet-4-6) via the Anthropic API with a grounded system prompt that restricts answers to retrieved context
+- Deployed as a Gradio app with a retrieved chunks panel showing which excerpts the answer was drawn from
+
+**[View Project](https://github.com/Ashok1103/LLM-RAG-Lensing-Research)**
+
+---
+
 ## Skills
  
 - **Languages:** Python

@@ -32,7 +32,7 @@ At startup the app chunks the LaTeX source of my lensing paper, embeds each chun
 
         pip install -r requirements.txt
 
-3. Copy .env.example to .env and add your Anthropic API key
+3. Rename .env.example to .env and add your Anthropic API key
 
         ANTHROPIC_API_KEY=your-key-here
 

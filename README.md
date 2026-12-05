@@ -65,6 +65,7 @@ Built a retrieval-augmented generation pipeline from scratch to answer questions
 ## Skills
  
 - **Languages:** Python
+- **LLM/RAG:** Anthropic API, retrieval-augmented generation, embeddings, cosine similarity, hybrid retrieval
 - **Deep Learning:** PyTorch, torchvision, ResNet, transfer learning, Grad-CAM, CNNs, backpropagation
 - **ML:** scikit-learn, Random Forest, Logistic Regression, K-Means, feature engineering, class imbalance handling
 - **Data:** pandas, numpy, h5py, openpyxl, joblib

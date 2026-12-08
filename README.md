@@ -62,7 +62,7 @@ Built a retrieval-augmented generation pipeline from scratch to answer questions
 
 ---
 
-### 4. SciCite Citation Intent Classifier
+### 4. SciCite Citation Classifier
 `NLP · Transformers · HuggingFace · DistilBERT · Fine-tuning · MLflow · Gradio`
 
 Fine-tuned DistilBERT to classify why a sentence cites another paper (background, method, or result), using the SciCite dataset. Completed as a portfolio project to add NLP and transformer fine-tuning to a background otherwise focused on computer vision and tabular data.

@@ -1,5 +1,4 @@
 data/
-checkpoints/
 src/
 __pycache__/
 *.pyc

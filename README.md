@@ -80,13 +80,12 @@ Fine-tuned DistilBERT to classify why a sentence cites another paper (background
 ## Skills
  
 - **Languages:** Python
-- **LLM/RAG:** Anthropic API, retrieval-augmented generation, embeddings, cosine similarity, hybrid retrieval
+- **NLP & LLMs:** Hugging Face Transformers, DistilBERT, transformer fine-tuning, sentence-transformers, Anthropic API, retrieval-augmented generation (RAG), embeddings, cosine similarity, hybrid retrieval
 - **Deep Learning:** PyTorch, torchvision, ResNet, transfer learning, Grad-CAM, CNNs, backpropagation
-- **ML:** scikit-learn, Random Forest, Logistic Regression, K-Means, feature engineering, class imbalance handling
+- **Machine Learning:** scikit-learn, Random Forest, Logistic Regression, K-Means, feature engineering, class imbalance handling, model evaluation (precision, recall, F1)
 - **Data:** pandas, numpy, h5py, openpyxl, joblib
 - **Visualization:** matplotlib, seaborn
-- **Deployment:** Gradio, Hugging Face Spaces
-- **Workflow:** Jupyter Lab, modular src/ architecture, Git
+- **MLOps & Deployment:** MLflow, Gradio, Hugging Face Spaces, Git, Jupyter Lab, modular src/ architecture
 ---
  
 ## Contact

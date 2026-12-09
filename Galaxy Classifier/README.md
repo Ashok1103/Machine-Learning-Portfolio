@@ -3,7 +3,7 @@
 Classifies galaxy morphology from DECam Legacy Survey imaging using a fine-tuned ResNet-18.
 Three classes: **Smooth / Elliptical**, **Spiral**, and **Edge-on / Disturbed**.
 
-**[Live demo](https://ashok1103-galaxy-morphology-classifier.hf.space)**
+**[Live demo](https://ashok1103-galaxy-morphology-classifier.hf.space)** (Hugging Face Spaces)
 
 ---
 
@@ -166,6 +166,22 @@ The image ships with the trained ResNet-18 weights and all dependencies. No GPU 
 
 ---
 
+## Deployed on Google Cloud Run
+
+Live demo: https://galaxy-classifier-175361833252.us-central1.run.app
+
+The same Docker image above is pushed to Google Artifact Registry and deployed as a
+serverless Cloud Run service (1 vCPU, 2 GiB memory, scales to zero when idle, capped at
+a single instance). Since it scales to zero, the first request after a period of
+inactivity takes 20 to 40 seconds to cold start while the container spins up, loads
+PyTorch, and loads the model weights. Requests after that are fast.
+
+Note: this deployment may be taken down between uses to avoid unnecessary cost, so if
+the link above is unresponsive, the Hugging Face Spaces demo at the top of this README
+is the always-on fallback.
+
+---
+
 ## Background
 
 The three-class grouping reflects real morphological distinctions in extragalactic astronomy.
@@ -181,7 +197,8 @@ in those cases.
 
 ## Stack
 
-Python, PyTorch, torchvision, NumPy, scikit-learn, MLflow, Gradio, Hugging Face Spaces, Matplotlib, Docker
+Python, PyTorch, torchvision, NumPy, scikit-learn, MLflow, Gradio, Hugging Face Spaces,
+Google Cloud Run, Google Artifact Registry, Matplotlib, Docker
 
 ---
 

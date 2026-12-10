@@ -78,6 +78,21 @@ Fine-tuned DistilBERT to classify why a sentence cites another paper (background
 
 ---
 
+### 5. LoRA From Scratch
+`Parameter-Efficient Fine-Tuning · PyTorch · LLMs · Hugging Face · MLflow`
+
+Implementing the LoRA paper (Hu et al., 2021) from scratch in PyTorch and testing its main claims on SciCite citation intent classification. Built as a follow-up to the SciCite project to go from using fine-tuning to understanding how parameter-efficient fine-tuning works under the hood. Currently in progress.
+
+- Writing a `LoRALinear` layer from scratch (frozen base weight, low-rank matrices A and B, alpha/rank scaling, merge into base weights), without using the PEFT library's LoRA layer
+- Testing that merged and unmerged outputs match numerically, and cross-checking my implementation against the PEFT library
+- Comparing full fine-tuning against LoRA on Qwen2.5-0.5B over 3 seeds, logging accuracy, macro F1, trainable parameters, peak VRAM, and training time to MLflow
+- Running ablations on rank and target modules (attention only vs attention plus MLP)
+- Writing up how the results compare with the paper's claims, including where they don't reproduce
+
+**[View Project](https://github.com/Ashok1103/LoRA-from-scratch)**
+
+---
+
 ## Skills
  
 - **Languages:** Python

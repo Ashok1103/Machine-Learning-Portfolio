@@ -36,12 +36,13 @@ Trained a galaxy morphology classifier on 17,736 images from the DECam Legacy Su
 - Built a custom 4-block CNN in PyTorch, then fine-tuned ResNet-18 using two-stage transfer learning
 - Used Grad-CAM to visualise model attention, confirming the model detects disk geometry and dual nuclei in merging systems rather than just central brightness
 - Misclassified edge-on galaxies reveal a real astrophysical degeneracy: projection effects make edge-on disks visually similar to smooth ellipticals at this resolution
-- Deployed as a live Gradio app on Hugging Face Spaces
+- Deployed as a live Gradio app on Hugging Face Spaces and packaged with Docker for Google Cloud Run
+
 | Model | Parameters | Test Accuracy |
-|---|---|---|
+|---|---:|---:|
 | NumPy MLP | 1,082,115 | 75.8% |
 | Custom CNN | 422,179 | 87.8% |
-| ResNet-18 fine-tuned | 11,178,051 | 90.0% |
+| ResNet-18 fine-tuned | 11,178,051 | **90.0%** |
  
 **[View Project](https://github.com/Ashok1103/Machine-Learning-Portfolio/blob/main/Galaxy%20Classifier)** | **[Live Demo](https://ashok1103-galaxy-morphology-classifier.hf.space)**
  
@@ -85,7 +86,7 @@ Fine-tuned DistilBERT to classify why a sentence cites another paper (background
 - **Machine Learning:** scikit-learn, Random Forest, Logistic Regression, K-Means, feature engineering, class imbalance handling, model evaluation (precision, recall, F1)
 - **Data:** pandas, numpy, h5py, openpyxl, joblib
 - **Visualization:** matplotlib, seaborn
-- **MLOps & Deployment:** MLflow, Gradio, Hugging Face Spaces, Git, Jupyter Lab, modular src/ architecture
+- **MLOps & Deployment:** MLflow, Gradio, Hugging Face Spaces, Docker, Google Cloud Run, Git, Jupyter Lab, modular src/ architecture
 ---
  
 ## Contact

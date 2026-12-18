@@ -14,7 +14,7 @@ This portfolio collects my applied machine learning projects. Each project inclu
 ## Projects
  
 ### 1. WatSPEED Enrollment Prediction
-`Classification · Random Forest · Logistic Regression · Feature Engineering · K-Means Clustering`
+`Classification · Random Forest · Logistic Regression · Feature Engineering · Model Evaluation · K-Means Clustering`
  
 Built an end-to-end ML pipeline to predict whether a professional learner will remain enrolled or drop out of a continuing education program. Completed as a final deliverable during my Market Research Analyst co-op at WatSPEED, University of Waterloo.
  

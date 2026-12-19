@@ -4,8 +4,8 @@
 Fine-tuned DistilBERT to classify why a sentence cites another paper (background, method, or result), the first NLP project in this portfolio alongside existing computer vision and tabular work. Built end-to-end: data loading, fine-tuning with hyperparameter tracking, evaluation, and a deployed inference app.
 
 * Fine-tuned `distilbert-base-uncased` on SciCite (8,194 train / 916 val / 1,859 test), using HuggingFace `transformers` and `datasets`
-* Ran 3 training configurations varying learning rate and batch size, tracked with MLflow, best run reached 86.0% validation accuracy
-* Evaluated on the held-out test set: 86% accuracy, with per-class precision, recall, and F1 computed via scikit-learn
+* Ran 3 training configurations varying learning rate and batch size (best: lr2e-5, batch size 16), then reran that config across 3 seeds to report results as mean ± standard deviation rather than a single run, tracked with MLflow throughout
+* Evaluated on the held-out test set: 85.5% ± 0.1% accuracy (mean ± std over 3 seeds), with per-class precision, recall, and F1 computed via scikit-learn
 * Confusion matrix shows `background` is the main point of confusion for both other classes, consistent with it sitting conceptually between method description and result statement
 * Found and documented a real truncation limitation: sentences over 128 tokens get silently cut off, which can remove the actual citation context, the deployed app now checks for this and warns the user when it happens
 * Deployed as a Gradio app on Hugging Face Spaces (ZeroGPU hardware)

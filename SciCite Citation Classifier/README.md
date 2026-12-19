@@ -12,19 +12,28 @@ Fine-tuned DistilBERT to classify why a sentence cites another paper (background
 
 ### Results
 
+Reported as mean ± standard deviation over 3 random seeds (42, 123, 2024), same fixed train/val/test split for all runs. The configuration was selected using validation accuracy; the test set was touched only after that selection, so these numbers are not inflated by test-set tuning.
+
 | Class | Precision | Recall | F1-score | Support |
 |---|---|---|---|---|
-| method | 0.89 | 0.81 | 0.85 | 604 |
-| background | 0.88 | 0.87 | 0.88 | 996 |
-| result | 0.72 | 0.89 | 0.79 | 259 |
-| **accuracy** | | | **0.86** | 1,859 |
+| method | 0.888 ± 0.003 | 0.812 ± 0.003 | 0.848 ± 0.002 | 604 |
+| background | 0.880 ± 0.001 | 0.873 ± 0.002 | 0.876 ± 0.000 | 996 |
+| result | 0.719 ± 0.003 | 0.884 ± 0.008 | 0.793 ± 0.005 | 259 |
+| **accuracy** | | | **0.855 ± 0.001** | 1,859 |
+
+Macro F1: 0.839 ± 0.001
 
 ![Confusion Matrix](results/confusion_matrix.png)
 
+### Does a longer max_length help on long sentences?
+
+Only 1.5 to 1.9% of each split exceeds the 128-token limit (123/8,194 train, 17/916 val, 31/1,859 test). We retrained the same configuration at max_length 256 with the same 3 seeds, then compared both on the full test set and specifically on the 31 test examples that exceed 128 tokens.
+
+Full test accuracy was unchanged (85.46% ± 0.05% at 128 vs 85.39% ± 0.18% at 256). On the long-sentence subset, 128-token models averaged 22.67/31 correct (73.1% ± 1.5%) and 256-token models got 23/31 correct on every seed (74.2% ± 0.0%), a gap of under one example on average. With only 31 examples in this subset, a single misclassification shifts accuracy by 3 to 6 percentage points, so this difference isn't distinguishable from noise. We did not find a clear benefit from the longer context window, so the deployed model stays at 128 tokens, and the truncation warning in the app remains as the honest way to flag affected predictions rather than silently extending the window based on an inconclusive result.
+
 ### Limitations
 
-The model only works as intended on sentences that actually contain a citation, SciCite's task definition assumes one is present, so sentences without one get an unreliable prediction. Sentences longer than 128 tokens are truncated before classification, which can drop the part of the sentence that establishes citation intent, especially with long, fully expanded bibliographic citations. The deployed app surfaces a warning when this happens rather than silently returning a prediction based on cut-off input.
-
+The model only works as intended on sentences that actually contain a citation. Results above come from a single fixed train/val/test split, varied only by training seed, we have not tested sensitivity to a different split. The long-sentence comparison used only 31 test examples, too small a sample to detect anything short of a large effect.
 ### How to run locally
 
 ```bash

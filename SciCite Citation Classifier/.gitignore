@@ -1,3 +1,4 @@
 data/
 models/
 mlflow.db
+.ipynb_checkpoints/

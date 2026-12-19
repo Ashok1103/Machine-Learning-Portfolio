@@ -34,14 +34,24 @@ Full test accuracy was unchanged (85.46% ± 0.05% at 128 vs 85.39% ± 0.18% at 2
 ### Limitations
 
 The model only works as intended on sentences that actually contain a citation. Results above come from a single fixed train/val/test split, varied only by training seed, we have not tested sensitivity to a different split. The long-sentence comparison used only 31 test examples, too small a sample to detect anything short of a large effect.
+
 ### How to run locally
 
 ```bash
 pip install -r requirements.txt
-python src/preprocess.py   # downloads and tokenizes SciCite
-python src/train.py        # fine-tunes DistilBERT, 3 runs tracked in MLflow
-python src/evaluate.py     # test set evaluation, saves confusion matrix and report
+python src/preprocess.py   # downloads and tokenizes SciCite at max_length 128
+python src/train.py        # fine-tunes DistilBERT, best config across 3 seeds, tracked in MLflow
+python src/evaluate.py     # test set evaluation across seeds, saves averaged confusion matrix and report
 python app.py              # launches the Gradio app locally
+```
+
+Optional, reproduces the 128 vs 256 token length comparison:
+
+```bash
+python src/check_long_sentences.py       # counts examples exceeding 128 tokens per split
+python src/preprocess_256.py             # tokenizes SciCite at max_length 256
+python src/train_256.py                  # trains the same config at 256, same 3 seeds
+python src/evaluate_256_comparison.py    # compares 128 vs 256 on full test set and long-sentence subset
 ```
 
 ### Stack

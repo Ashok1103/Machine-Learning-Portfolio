@@ -69,10 +69,10 @@ Built a retrieval-augmented generation pipeline from scratch to answer questions
 Fine-tuned DistilBERT to classify why a sentence cites another paper (background, method, or result), using the SciCite dataset. Completed as a portfolio project to add NLP and transformer fine-tuning to a background otherwise focused on computer vision and tabular data.
 
 - Fine-tuned `distilbert-base-uncased` on SciCite (8,194 train / 916 val / 1,859 test examples)
-- Ran 3 training configurations varying learning rate and batch size, tracked with MLflow
-- Achieved 86% test accuracy with per-class precision, recall, and F1 via scikit-learn
-- Identified a real truncation limitation, sentences over 128 tokens get silently cut off, and built a warning into the deployed app so predictions on long inputs are flagged rather than silently misleading
-- Deployed as a live Gradio app on Hugging Face Spaces
+- Ran 3 training configurations varying learning rate and batch size, tracked with MLflow, then reran the best config across 3 seeds to report results as mean ± standard deviation rather than a single run
+- Achieved 85.5% ± 0.1% test accuracy (mean ± std over 3 seeds) with per-class precision, recall, and F1
+- Investigated whether a longer 256-token context window reduces truncation errors on long citation sentences, found no statistically meaningful improvement given the small affected subset, and documented this honestly rather than deploying an unproven change
+- Deployed as a live Gradio app on Hugging Face Spaces, with a built-in warning when a sentence exceeds the model's token limit
 
 **[View Project](https://github.com/Ashok1103/Machine-Learning-Portfolio/blob/main/SciCite%20Citation%20Classifier)** | **[Live Demo](https://huggingface.co/spaces/Ashok1103/scicite-citation-classifier)**
 

@@ -1,9 +1,10 @@
 """
 Fine-tune DistilBERT on SciCite citation intent classification.
 
-Runs 3 experiments with different learning rates and batch sizes, logs
-everything to MLflow so the runs can be compared side by side, the same
-way the galaxy classifier runs were tracked.
+Runs 3 experiments with different seeds on the best config found by the
+original learning rate / batch size sweep, logs everything to MLflow so
+the runs can be compared side by side, the same way the galaxy classifier
+runs were tracked.
 """
 
 import numpy as np
@@ -16,6 +17,7 @@ from transformers import (
     Trainer,
     TrainingArguments,
     TrainerCallback,
+    set_seed,
 )
 
 MODEL_NAME = "distilbert-base-uncased"
@@ -50,8 +52,12 @@ class MLflowEpochLogger(TrainerCallback):
                 mlflow.log_metric(key, logs[key], step=step)
 
 
-def run_experiment(run_name, learning_rate, batch_size, num_epochs=3):
-    print(f"\n=== Running experiment: {run_name} (lr={learning_rate}, batch_size={batch_size}) ===")
+def run_experiment(run_name, learning_rate, batch_size, seed, num_epochs=3):
+    print(f"\n=== Running experiment: {run_name} (lr={learning_rate}, batch_size={batch_size}, seed={seed}) ===")
+
+    # seed has to be set before the model is created, otherwise the
+    # classification head's random init isn't actually controlled by it
+    set_seed(seed)
 
     dataset = load_from_disk(DATA_DIR)
     model = AutoModelForSequenceClassification.from_pretrained(MODEL_NAME, num_labels=NUM_LABELS)
@@ -67,6 +73,7 @@ def run_experiment(run_name, learning_rate, batch_size, num_epochs=3):
         logging_strategy="epoch",
         save_strategy="no",  # no need for checkpoints every epoch, we save the final model ourselves
         report_to="none",  # logging to mlflow manually below, don't double up
+        seed=seed,
     )
 
     trainer = Trainer(
@@ -84,6 +91,7 @@ def run_experiment(run_name, learning_rate, batch_size, num_epochs=3):
             "batch_size": batch_size,
             "num_epochs": num_epochs,
             "model": MODEL_NAME,
+            "seed": seed,
         })
 
         trainer.train()
@@ -91,7 +99,7 @@ def run_experiment(run_name, learning_rate, batch_size, num_epochs=3):
         eval_results = trainer.evaluate()
         mlflow.log_metric("final_val_accuracy", eval_results["eval_accuracy"])
 
-        # save so we can pick the best run later for evaluation and deployment
+        # save so evaluate.py can load each seed's model and report mean/std
         trainer.save_model(f"{OUTPUT_DIR}/{run_name}/final")
 
     return eval_results["eval_accuracy"]
@@ -100,25 +108,24 @@ def run_experiment(run_name, learning_rate, batch_size, num_epochs=3):
 def main():
     mlflow.set_experiment("scicite-distilbert")
 
-    # 3 runs varying learning rate and batch size, the two hyperparameters
-    # that usually move the needle most for fine-tuning a small transformer
-    experiments = [
-        {"run_name": "lr2e-5_bs16", "learning_rate": 2e-5, "batch_size": 16},
-        {"run_name": "lr5e-5_bs16", "learning_rate": 5e-5, "batch_size": 16},
-        {"run_name": "lr2e-5_bs32", "learning_rate": 2e-5, "batch_size": 32},
-    ]
+    # best config from the original lr/batch size sweep, now held fixed
+    # while we vary only the seed
+    best_config = {"learning_rate": 2e-5, "batch_size": 16}
+    seeds = [42, 123, 2024]
 
     results = {}
-    for exp in experiments:
-        acc = run_experiment(**exp)
-        results[exp["run_name"]] = acc
+    for seed in seeds:
+        run_name = f"lr2e-5_bs16_seed{seed}"
+        acc = run_experiment(run_name=run_name, seed=seed, **best_config)
+        results[run_name] = acc
 
     print("\n=== Summary ===")
     for name, acc in results.items():
         print(f"{name}: val accuracy = {acc:.4f}")
 
-    best_run = max(results, key=results.get)
-    print(f"\nBest run: {best_run} with val accuracy {results[best_run]:.4f}")
+    accs = np.array(list(results.values()))
+    print(f"\nMean val accuracy: {accs.mean():.4f}")
+    print(f"Std val accuracy: {accs.std():.4f}")
     print("Run 'mlflow ui' in your terminal to compare all 3 runs visually.")
 
 

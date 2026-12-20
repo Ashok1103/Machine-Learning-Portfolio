@@ -49,15 +49,22 @@ Trained a galaxy morphology classifier on 17,736 images from the DECam Legacy Su
 ---
 
 ### 3. LLM RAG Lensing Research
-`LLM · RAG · Anthropic API · Embeddings · Gradio`
+`LLM · RAG · Anthropic API · Embeddings · BM25 · Gradio`
 
-Built a retrieval-augmented generation pipeline from scratch to answer questions about my weak gravitational lensing research paper. No LangChain, no LlamaIndex -- every component implemented directly so I can explain every design decision.
+Built a retrieval-augmented generation pipeline from scratch to answer questions about my weak gravitational lensing research paper, including an evaluation harness measuring retrieval accuracy and answer faithfulness, not just a working demo. No LangChain, no LlamaIndex -- every component implemented directly so I can explain every design decision.
 
 - Implemented a LaTeX-aware chunker that strips markup and splits the document into overlapping word chunks
 - Embedded all chunks at startup using a local sentence-transformers model (all-MiniLM-L6-v2), stored as a numpy array
-- Built hybrid retrieval combining cosine similarity search with keyword overlap scoring to handle equation-heavy scientific text
+- Built hybrid retrieval combining cosine similarity with a BM25 keyword baseline, benchmarked against each other on a 35-question evaluation set with recall@1 and recall@3
 - Wired retrieval to Claude (claude-sonnet-4-6) via the Anthropic API with a grounded system prompt that restricts answers to retrieved context
+- Added an LLM-judge faithfulness pipeline scoring generated answers purely for groundedness, isolating hallucination from legitimate cross-chunk synthesis
 - Deployed as a Gradio app with a retrieved chunks panel showing which excerpts the answer was drawn from
+
+| Retrieval method | Recall@1 | Recall@3 |
+|---|---|---|
+| Cosine only | 0.543 | 0.686 |
+| BM25 only | 0.486 | 0.714 |
+| Hybrid | 0.571 | 0.800 |
 
 **[View Project](https://github.com/Ashok1103/LLM-RAG-Lensing-Research)**
 

@@ -4,8 +4,8 @@
 Fine-tuned DistilBERT to classify why a sentence cites another paper (background, method, or result), the first NLP project in this portfolio alongside existing computer vision and tabular work. Built end-to-end: data loading, fine-tuning with hyperparameter tracking, evaluation, and a deployed inference app.
 
 * Fine-tuned `distilbert-base-uncased` on SciCite (8,194 train / 916 val / 1,859 test), using HuggingFace `transformers` and `datasets`
-* Ran 3 training configurations varying learning rate and batch size, tracked with MLflow, best run reached 86.0% validation accuracy
-* Evaluated on the held-out test set: 86% accuracy, with per-class precision, recall, and F1 computed via scikit-learn
+* Ran 3 training configurations varying learning rate and batch size (best: lr2e-5, batch size 16), then reran that config across 3 seeds to report results as mean ± standard deviation rather than a single run, tracked with MLflow throughout
+* Evaluated on the held-out test set: 85.5% ± 0.1% accuracy (mean ± std over 3 seeds), with per-class precision, recall, and F1 computed via scikit-learn
 * Confusion matrix shows `background` is the main point of confusion for both other classes, consistent with it sitting conceptually between method description and result statement
 * Found and documented a real truncation limitation: sentences over 128 tokens get silently cut off, which can remove the actual citation context, the deployed app now checks for this and warns the user when it happens
 * Deployed as a Gradio app on Hugging Face Spaces (ZeroGPU hardware)
@@ -34,14 +34,24 @@ Full test accuracy was unchanged (85.46% ± 0.05% at 128 vs 85.39% ± 0.18% at 2
 ### Limitations
 
 The model only works as intended on sentences that actually contain a citation. Results above come from a single fixed train/val/test split, varied only by training seed, we have not tested sensitivity to a different split. The long-sentence comparison used only 31 test examples, too small a sample to detect anything short of a large effect.
+
 ### How to run locally
 
 ```bash
 pip install -r requirements.txt
-python src/preprocess.py   # downloads and tokenizes SciCite
-python src/train.py        # fine-tunes DistilBERT, 3 runs tracked in MLflow
-python src/evaluate.py     # test set evaluation, saves confusion matrix and report
+python src/preprocess.py   # downloads and tokenizes SciCite at max_length 128
+python src/train.py        # fine-tunes DistilBERT, best config across 3 seeds, tracked in MLflow
+python src/evaluate.py     # test set evaluation across seeds, saves averaged confusion matrix and report
 python app.py              # launches the Gradio app locally
+```
+
+Optional, reproduces the 128 vs 256 token length comparison:
+
+```bash
+python src/check_long_sentences.py       # counts examples exceeding 128 tokens per split
+python src/preprocess_256.py             # tokenizes SciCite at max_length 256
+python src/train_256.py                  # trains the same config at 256, same 3 seeds
+python src/evaluate_256_comparison.py    # compares 128 vs 256 on full test set and long-sentence subset
 ```
 
 ### Stack

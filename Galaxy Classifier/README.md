@@ -72,7 +72,7 @@ elliptical. This is a real astrophysical degeneracy, not a model failure.
  
 ## Dataset
  
-[Galaxy10 DECals](https://zenodo.org/records/10845026) -- 17,736 images at 256x256 from
+[Galaxy10 DECals](https://zenodo.org/records/10845026): 17,736 images at 256x256 from
 the DECam Legacy Survey, originally labelled across 10 morphological classes.
  
 Remapped to 3 classes:
@@ -200,11 +200,12 @@ is the always-on fallback.
 The three-class grouping reflects real morphological distinctions in extragalactic astronomy.
 Smooth ellipticals have steep de Vaucouleurs brightness profiles and old stellar populations.
 Spirals have shallower exponential disk profiles with active star formation in the arms.
-Edge-on galaxies are a genuinely hard case. A disk galaxy seen at low inclination projects
-onto the sky with a centrally concentrated, roughly elliptical light distribution that looks
-similar to a smooth galaxy at this resolution. The confusion matrix reflects this, and the
-Grad-CAM heatmaps show the model attending to the bulge rather than any disk structure
-in those cases.
+Edge-on galaxies are a genuinely hard case. A disk galaxy seen edge-on (high inclination)
+projects onto the sky as a thin, centrally bright light distribution. At this resolution
+the round brightness envelope can look similar to a smooth galaxy, and the Grad-CAM
+heatmaps show the model attending to that envelope in the misclassified cases. Most errors
+involve the Edge-on / Disturbed class, which the model confuses with spirals more often
+than with smooth galaxies.
  
 ---
  

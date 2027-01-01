@@ -91,13 +91,14 @@ Fine-tuned DistilBERT to classify why a sentence cites another paper (background
 Implemented the LoRA paper (Hu et al., 2021) from scratch in PyTorch and tested its main claims on SciCite citation intent classification with Qwen2.5-0.5B. Built as a follow-up to the SciCite project to go from using fine-tuning to understanding how parameter-efficient fine-tuning works under the hood.
 
 - Wrote a `LoRALinear` layer from scratch (frozen base weight, low-rank matrices A and B, alpha/rank scaling, merge into base weights) without the PEFT library's LoRA layer, with 7 unit tests including merged vs unmerged outputs matching
-- Cross-checked against the PEFT library: same 543,360 trainable parameters, 84.61% vs 84.06% accuracy
-- Compared full fine-tuning, LoRA (r=8 on Wq and Wv) and QLoRA over 3 seeds: 84.61 ± 0.39, 84.54 ± 0.13 and 84.97 ± 0.45% accuracy. LoRA matched full fine-tuning with 909 times fewer trainable parameters and 3.67 GB vs 6.26 GB peak VRAM
-- Ran single-seed ablations on rank (r=4, 8, 16, 64) and target modules: adding MLP adapters gave 85.59% (+0.98 points) at 3,861,120 parameters
+- Cross-checked against the PEFT library: same 543,360 trainable parameters, 84.61% vs 84.06% validation accuracy
+- Compared full fine-tuning, LoRA (r=8 on Wq and Wv) and QLoRA over 3 seeds: 84.61 ± 0.39, 84.54 ± 0.13 and 84.97 ± 0.45% validation accuracy. LoRA matched full fine-tuning with 909 times fewer trainable parameters and 3.67 GB vs 6.26 GB peak VRAM
+- Ran single-seed ablations on rank (r=4, 8, 16, 64) and target modules: adding MLP adapters gave 85.59% validation accuracy (+0.98 points) at 3,861,120 parameters
 - Benchmarked serving latency: merged LoRA matches full fine-tuning, unmerged is about 24% slower, QLoRA is about 2.1 times slower but uses 44% less memory
 - Limitations: ablations are single seed, classification only, and tested on a 0.5B model only
 
 **[View Project](https://github.com/Ashok1103/LoRA-from-scratch)**
+
 ---
 
 ## Skills
@@ -109,6 +110,7 @@ Implemented the LoRA paper (Hu et al., 2021) from scratch in PyTorch and tested 
 - **Data:** pandas, numpy, h5py, openpyxl, joblib
 - **Visualization:** matplotlib, seaborn
 - **MLOps & Deployment:** MLflow, Gradio, Hugging Face Spaces, Docker, Google Cloud Run, Git, Jupyter Lab, modular src/ architecture
+
 ---
  
 ## Contact

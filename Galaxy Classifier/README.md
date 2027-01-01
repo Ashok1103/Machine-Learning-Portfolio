@@ -187,11 +187,13 @@ is the always-on fallback.
 The three-class grouping reflects real morphological distinctions in extragalactic astronomy.
 Smooth ellipticals have steep de Vaucouleurs brightness profiles and old stellar populations.
 Spirals have shallower exponential disk profiles with active star formation in the arms.
-Edge-on galaxies are a genuinely hard case. A disk galaxy seen at low inclination projects
-onto the sky with a centrally concentrated, roughly elliptical light distribution that looks
-similar to a smooth galaxy at this resolution. The confusion matrix reflects this, and the
-Grad-CAM heatmaps show the model attending to the bulge rather than any disk structure
-in those cases.
+Edge-on galaxies are a genuinely hard case. A disk galaxy seen edge-on (high inclination)
+projects onto the sky as a thin, elongated, centrally concentrated light distribution. With
+a prominent bulge, and without the dust lane that is faint in optical RGB, it can look
+similar to an elongated smooth galaxy at this resolution. The confusion matrix reflects
+this, and the Grad-CAM heatmaps show the model attending to the bulge rather than any disk
+structure in those cases. The Edge-on / Disturbed class also mixes several morphologies
+(edge-on, disturbed and merging systems), which adds to the confusion.
 
 ---
 

@@ -64,9 +64,9 @@ To go beyond a working demo, I built a small evaluation harness measuring retrie
 
 ### Retrieval: recall@1 and recall@3
 
-Three retrieval methods were compared: cosine similarity over sentence-transformer embeddings, BM25 keyword search, and a hybrid combining both (cosine weighted 0.7, BM25 weighted 0.3, after min-max normalizing BM25 scores to [0, 1]). Hybrid wins outright: recall@1 of 0.571 and recall@3 of 0.800, compared to 0.543 / 0.686 for cosine alone and 0.486 / 0.714 for BM25 alone. It also does best on the hardest test: of the 5 questions that genuinely require two different chunks, hybrid retrieves both chunks in the top 3 for 60% of them (cosine also 60%, BM25 only 40%).
+Three retrieval methods were compared: cosine similarity over sentence-transformer embeddings, BM25 keyword search, and a hybrid combining both (cosine weighted 0.7, BM25 weighted 0.3, after min-max normalizing BM25 scores to [0, 1]). Hybrid scores highest: recall@1 of 0.571 and recall@3 of 0.800, compared to 0.543 / 0.686 for cosine alone and 0.486 / 0.714 for BM25 alone. It also does best on the hardest test: of the 5 questions that genuinely require two different chunks, hybrid retrieves both chunks in the top 3 for 60% of them (cosine also 60%, BM25 only 40%).
 
-One counterintuitive result worth naming rather than hiding: on the medium-difficulty (paraphrased) questions, BM25 actually outperforms cosine (0.769 vs 0.538 recall@3). The paper is short and jargon-dense, so even a paraphrased question still shares distinctive technical terms (Omega_m, S8, Limber, sigma_8) with the correct chunk, which plays to BM25's strength. Semantic embeddings don't have an obvious edge in a small, 27-chunk corpus where there's limited contrastive signal between similar-but-wrong chunks and the right one. Hybrid still wins overall by combining both signals.
+One counterintuitive result worth naming rather than hiding: on the medium-difficulty (paraphrased) questions, BM25 actually outperforms cosine (0.769 vs 0.538 recall@3). The paper is short and jargon-dense, so even a paraphrased question still shares distinctive technical terms (Omega_m, S8, Limber, sigma_8) with the correct chunk, which plays to BM25's strength. Semantic embeddings don't have an obvious edge in a small, 27-chunk corpus where there's limited contrastive signal between similar-but-wrong chunks and the right one. Hybrid still comes out ahead overall by combining both signals.
 
 ### Faithfulness (LLM judge)
 
@@ -78,10 +78,17 @@ This is a different and more interesting failure mode than hallucination: the sy
 
 ### What this means for the retrieval design
 
-The hybrid approach earns its place: it isn't marginal, it's the clear best performer on every metric reported, which is a cleaner result than a toy demo usually gets. The main limitation isn't retrieval accuracy, it's that even correctly retrieved chunks sometimes require the generator to connect them itself, and roughly a third of the time it does so silently rather than noting the connection isn't directly quoted.
+Hybrid scored highest on every metric reported, though at recall@1 its lead over cosine is a single question out of 35, so the clearest benefit is at recall@3 (0.800 vs 0.686 and 0.714). The main limitation isn't retrieval accuracy, it's that even correctly retrieved chunks sometimes require the generator to connect them itself, and roughly a third of the time it does so silently rather than noting the connection isn't directly quoted.
+
+### Limitations
+
+- The evaluation set is small. With 35 questions, one question is worth about 0.03 recall, and each difficulty group has only 10 to 13 questions, so small gaps (including hybrid vs cosine at recall@1) are not statistically meaningful.
+- I wrote the questions myself, after chunking, for a single 27-chunk paper that I also wrote. That makes the set easier and less independent than questions from a third party.
+- The faithfulness judge is a Claude model grading a Claude model's answers, and I did not validate its scores against human labels beyond spot-checking.
+- Results are for one short, jargon-dense document. They say nothing about larger corpora, where semantic embeddings may do better relative to BM25.
 
 ## The paper
 
-The corpus is my weak gravitational lensing forward model, built from scratch in numpy and scipy. It implements the Eisenstein-Hu transfer function, the Heath growth factor, the Limber approximation, and Hankel transforms to compute shear correlation functions. The model reproduces the S8 tension between Planck 2018 and KiDS-1000 at 3.8 sigma.
+The corpus is my weak gravitational lensing forward model, built from scratch in numpy and scipy. It implements the Eisenstein-Hu transfer function, the Heath growth factor, the Limber approximation, and Hankel transforms to compute shear correlation functions. The model compares published S8 constraints from Planck 2018 and KiDS-1000, a tension of about 3 sigma.
 
 Full paper and figures: https://github.com/Ashok1103/Physics-Research-Portfolio

@@ -1,0 +1,15 @@
+# training data and notebooks
+data/
+notebooks/
+results/
+mlruns/
+mlflow.db
+.ipynb_checkpoints/
+
+# weights the app doesn't use
+checkpoints/custom_cnn.pth
+checkpoints/mlp_weights.npy
+
+# Python clutter
+__pycache__/
+*.pyc

@@ -1,0 +1,42 @@
+{
+  "resnet18": {
+    "0": {
+      "val_acc": 0.9026681698609546,
+      "test_correct": 2401,
+      "test_total": 2661,
+      "test_acc": 0.9022923712889891
+    },
+    "1": {
+      "val_acc": 0.9026681698609546,
+      "test_correct": 2383,
+      "test_total": 2661,
+      "test_acc": 0.8955279969936114
+    },
+    "2": {
+      "val_acc": 0.9026681698609546,
+      "test_correct": 2383,
+      "test_total": 2661,
+      "test_acc": 0.8955279969936114
+    }
+  },
+  "custom_cnn": {
+    "0": {
+      "val_acc": 0.8718526869597896,
+      "test_correct": 2321,
+      "test_total": 2661,
+      "test_acc": 0.872228485531755
+    },
+    "1": {
+      "val_acc": 0.8658399098083427,
+      "test_correct": 2319,
+      "test_total": 2661,
+      "test_acc": 0.8714768883878241
+    },
+    "2": {
+      "val_acc": 0.8662157083803081,
+      "test_correct": 2338,
+      "test_total": 2661,
+      "test_acc": 0.8786170612551673
+    }
+  }
+}

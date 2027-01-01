@@ -23,6 +23,7 @@ Built an end-to-end ML pipeline to predict whether a professional learner will r
 - Trained and compared Logistic Regression (baseline) and Random Forest (main model) with class imbalance handling
 - Applied K-Means clustering to identify distinct learner segments
 - Built modular `src/` pipeline separating preprocessing, training, and evaluation
+ 
 **[View Project](https://github.com/Ashok1103/Machine-Learning-Portfolio/blob/main/WatSPEED%20Enrolment%20Prediction)**
  
 ---
@@ -30,7 +31,7 @@ Built an end-to-end ML pipeline to predict whether a professional learner will r
 ### 2. Galaxy Morphology Classifier
 `Deep Learning · Computer Vision · PyTorch · ResNet-18 · Grad-CAM · Gradio`
  
-Trained a galaxy morphology classifier on 17,736 images from the DECam Legacy Survey, progressing from a NumPy MLP built from scratch to a fine-tuned ResNet-18 reaching 89.8% test accuracy across three morphological classes: Smooth/Elliptical, Spiral, and Edge-on/Disturbed.
+Trained a galaxy morphology classifier on 17,736 images from the DECam Legacy Survey, progressing from a NumPy MLP built from scratch to a fine-tuned ResNet-18 reaching 89.8% mean test accuracy over 3 seeds across three morphological classes: Smooth/Elliptical, Spiral, and Edge-on/Disturbed.
  
 - Implemented backpropagation and mini-batch SGD from scratch in NumPy (no PyTorch)
 - Built a custom 4-block CNN in PyTorch, then fine-tuned ResNet-18 using two-stage transfer learning
@@ -52,7 +53,7 @@ Trained a galaxy morphology classifier on 17,736 images from the DECam Legacy Su
 ### 3. LLM RAG Lensing Research
 `LLM · RAG · Anthropic API · Embeddings · BM25 · Gradio`
  
-Built a retrieval-augmented generation pipeline from scratch to answer questions about my weak gravitational lensing research paper, including an evaluation harness measuring retrieval accuracy and answer faithfulness, not just a working demo. No LangChain, no LlamaIndex -- every component implemented directly so I can explain every design decision.
+Built a retrieval-augmented generation pipeline from scratch to answer questions about my weak gravitational lensing research paper, including an evaluation harness measuring retrieval accuracy and answer faithfulness, not just a working demo. No LangChain, no LlamaIndex: every component implemented directly so I can explain every design decision.
  
 - Implemented a LaTeX-aware chunker that strips markup and splits the document into overlapping word chunks
 - Embedded all chunks at startup using a local sentence-transformers model (all-MiniLM-L6-v2), stored as a numpy array
@@ -92,7 +93,7 @@ Fine-tuned DistilBERT to classify why a sentence cites another paper (background
 Implemented the LoRA paper (Hu et al., 2021) from scratch in PyTorch and tested its main claims on SciCite citation intent classification with Qwen2.5-0.5B. Built as a follow-up to the SciCite project to go from using fine-tuning to understanding how parameter-efficient fine-tuning works under the hood.
  
 - Wrote a `LoRALinear` layer from scratch (frozen base weight, low-rank matrices A and B, alpha/rank scaling, merge into base weights) without the PEFT library's LoRA layer, with 7 unit tests including merged vs unmerged outputs matching
-- Cross-checked against the PEFT library: same 543,360 trainable parameters, 84.61% vs 84.06% validation accuracy
+- Cross-checked against the PEFT library (single seed): same 543,360 trainable parameters, 84.61% vs 84.06% validation accuracy
 - Compared full fine-tuning, LoRA (r=8 on Wq and Wv) and QLoRA over 3 seeds: 84.61 ± 0.39, 84.54 ± 0.13 and 84.97 ± 0.45% validation accuracy. LoRA matched full fine-tuning with 909 times fewer trainable parameters and 3.67 GB vs 6.26 GB peak VRAM
 - Ran single-seed ablations on rank (r=4, 8, 16, 64) and target modules: adding MLP adapters gave 85.59% validation accuracy (+0.98 points) at 3,861,120 parameters
 - Benchmarked serving latency: merged LoRA matches full fine-tuning, unmerged is about 24% slower, QLoRA is about 2.1 times slower but uses 44% less memory
